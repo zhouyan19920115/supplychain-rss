@@ -1,0 +1,12 @@
+services:
+  supplychain-rss:
+    build: .
+    container_name: supplychain-rss
+    ports:
+      - "8787:8787"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=8787
+      # 如果你有域名，改成完整域名 https://your-domain.com
+      - PUBLIC_BASE=http://localhost:8787

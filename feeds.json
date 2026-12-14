@@ -1,0 +1,219 @@
+{
+  "_comment": "配置驱动的 RSS 生成器。每个 feed 一个 slug（URL 用 /feed/<slug>.xml）。intervalMinutes 是刷新频率。type=rss 的直接透传；type=html 的配 CSS 选择器；type=json 的配字段路径。",
+
+  "feeds": [
+    {
+      "slug": "oecd-trade",
+      "title": "OECD Trade",
+      "siteUrl": "https://www.oecd.org/trade/",
+      "description": "OECD 国际贸易相关新闻与数据",
+      "intervalMinutes": 360,
+      "fetch": { "type": "rss", "url": "https://www.oecd.org/trade/rss.xml" }
+    },
+    {
+      "slug": "wto-news",
+      "title": "WTO News",
+      "siteUrl": "https://www.wto.org",
+      "description": "WTO 官方新闻，覆盖贸易争端、规则谈判、协议签署",
+      "intervalMinutes": 360,
+      "fetch": { "type": "rss", "url": "https://www.wto.org/english/news_e/news_e.xml" }
+    },
+    {
+      "slug": "maersk-news",
+      "title": "马士基 Maersk News",
+      "siteUrl": "https://www.maersk.com/news",
+      "description": "马士基官方新闻：运力调整、绿色航运、并购合作",
+      "intervalMinutes": 240,
+      "fetch": { "type": "rss", "url": "https://www.maersk.com/news/rss.xml" }
+    },
+    {
+      "slug": "glencore-news",
+      "title": "嘉能可 Glencore News",
+      "siteUrl": "https://www.glencore.com/media/news",
+      "description": "嘉能可大宗商品与能源新闻",
+      "intervalMinutes": 360,
+      "fetch": { "type": "rss", "url": "https://www.glencore.com/media/news/rss" }
+    },
+    {
+      "slug": "bhp-news",
+      "title": "BHP News",
+      "siteUrl": "https://www.bhp.com/news",
+      "description": "必和必拓官方新闻：铁矿石、铜矿、能源转型",
+      "intervalMinutes": 360,
+      "fetch": { "type": "rss", "url": "https://www.bhp.com/news/rss" }
+    },
+    {
+      "slug": "rio-tinto-news",
+      "title": "力拓 Rio Tinto News",
+      "siteUrl": "https://www.riotinto.com/news",
+      "description": "力拓官方新闻：矿山、铝业、低碳转型",
+      "intervalMinutes": 360,
+      "fetch": { "type": "rss", "url": "https://www.riotinto.com/news/rss.xml" }
+    },
+    {
+      "slug": "amazon-sc-news",
+      "title": "Amazon Supply Chain News",
+      "siteUrl": "https://www.aboutamazon.com/news/supply-chain",
+      "description": "亚马逊全球物流与供应链新闻",
+      "intervalMinutes": 360,
+      "fetch": { "type": "rss", "url": "https://www.aboutamazon.com/news/supply-chain/rss" }
+    },
+    {
+      "slug": "supply-chain-dive",
+      "title": "Supply Chain Dive",
+      "siteUrl": "https://www.supplychaindive.com",
+      "description": "美国供应链专业媒体，覆盖制造、物流、采购、ESG",
+      "intervalMinutes": 120,
+      "fetch": { "type": "rss", "url": "https://www.supplychaindive.com/feed/" }
+    },
+    {
+      "slug": "freightwaves",
+      "title": "FreightWaves",
+      "siteUrl": "https://www.freightwaves.com",
+      "description": "物流价格、运力、行业分析",
+      "intervalMinutes": 120,
+      "fetch": { "type": "rss", "url": "https://www.freightwaves.com/feed" }
+    },
+    {
+      "slug": "joc",
+      "title": "Journal of Commerce",
+      "siteUrl": "https://www.joc.com",
+      "description": "航运与全球贸易权威媒体",
+      "intervalMinutes": 180,
+      "fetch": { "type": "rss", "url": "https://www.joc.com/feed" }
+    },
+
+    {
+      "_comment": "以下是没有官方 RSS 的中文网站，用 CSS 选择器抓。选择器是近似配置，跑起来后如果抓不到条目，打开站点按 F12 找到新闻列表的 <li> 或 <div>，调整 itemSelector 和子选择器。",
+      "slug": "customs-gov",
+      "title": "海关总署 公告",
+      "siteUrl": "http://www.customs.gov.cn",
+      "description": "海关总署公开公告：进出口监管、关税、通关政策调整",
+      "intervalMinutes": 360,
+      "fetch": {
+        "type": "html",
+        "url": "http://www.customs.gov.cn/customs/302249/zfxxgk-1/index.html",
+        "itemSelector": ".list-item, .ul-list li, .news-list li",
+        "linkSelector": "a",
+        "titleSelector": "a",
+        "dateSelector": ".date, .time, .pubtime, span",
+        "maxItems": 20
+      }
+    },
+    {
+      "slug": "mofcom-news",
+      "title": "商务部 新闻发布",
+      "siteUrl": "http://www.mofcom.gov.cn",
+      "description": "商务部新闻发布会、FTA、贸易政策",
+      "intervalMinutes": 360,
+      "fetch": {
+        "type": "html",
+        "url": "http://www.mofcom.gov.cn/xwfbh/xwfbh/index.shtml",
+        "itemSelector": ".list li, .news_list li, ul.news li",
+        "linkSelector": "a",
+        "titleSelector": "a",
+        "dateSelector": "span, .date",
+        "maxItems": 20
+      }
+    },
+    {
+      "slug": "ndrc-price",
+      "title": "发改委 价格监管",
+      "siteUrl": "https://www.ndrc.gov.cn",
+      "description": "发改委大宗商品价格监测、价格监管动态",
+      "intervalMinutes": 720,
+      "fetch": {
+        "type": "html",
+        "url": "https://www.ndrc.gov.cn/xwdt/jd/",
+        "itemSelector": ".list li, .news li, ul li",
+        "linkSelector": "a",
+        "titleSelector": "a",
+        "dateSelector": ".time, span",
+        "maxItems": 20
+      }
+    },
+    {
+      "slug": "mee-news",
+      "title": "生态环境部 新闻",
+      "siteUrl": "https://www.mee.gov.cn",
+      "description": "碳排政策、环保监管、ESG 合规动态",
+      "intervalMinutes": 720,
+      "fetch": {
+        "type": "html",
+        "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/index.shtml",
+        "itemSelector": ".list li, ul li, .news li",
+        "linkSelector": "a",
+        "titleSelector": "a",
+        "dateSelector": "span, .time",
+        "maxItems": 20
+      }
+    },
+    {
+      "slug": "cflp-news",
+      "title": "中物联 CFLP 新闻",
+      "siteUrl": "http://www.chinawuliu.com.cn",
+      "description": "中国物流与采购联合会新闻、PMI 数据、行业报告",
+      "intervalMinutes": 720,
+      "fetch": {
+        "type": "html",
+        "url": "http://www.chinawuliu.com.cn/xsyj/index.shtml",
+        "itemSelector": ".list-item, ul li, .news-list li",
+        "linkSelector": "a",
+        "titleSelector": "a",
+        "dateSelector": "span, .date",
+        "maxItems": 20
+      }
+    },
+    {
+      "slug": "shipping24h",
+      "title": "航运界 Shipping24h",
+      "siteUrl": "https://www.shipping24h.com",
+      "description": "航运实时新闻：集装箱、干散货、港口、运价",
+      "intervalMinutes": 60,
+      "fetch": {
+        "type": "html",
+        "url": "https://www.shipping24h.com/news/",
+        "itemSelector": ".news-item, .article-item, article, .list li",
+        "linkSelector": "a",
+        "titleSelector": "h2 a, h3 a, a",
+        "dateSelector": ".date, .time, time",
+        "maxItems": 20
+      }
+    },
+    {
+      "slug": "futures-daily",
+      "title": "期货日报 要闻",
+      "siteUrl": "https://www.qhrb.com.cn",
+      "description": "期货市场行情、大宗商品分析、交易所公告",
+      "intervalMinutes": 120,
+      "fetch": {
+        "type": "html",
+        "url": "https://www.qhrb.com.cn/news/",
+        "itemSelector": ".news-item, ul li, .list li",
+        "linkSelector": "a",
+        "titleSelector": "a",
+        "dateSelector": "span, .date",
+        "maxItems": 20
+      }
+    },
+
+    {
+      "_comment": "JSON 接口示例。需要具体 API key 或先调查接口格式后启用。",
+      "slug": "shfe-announce",
+      "title": "上期所 公告",
+      "siteUrl": "https://www.shfe.com.cn",
+      "description": "上海期货交易所公告：调整、异常、临时措施",
+      "intervalMinutes": 360,
+      "fetch": {
+        "type": "json",
+        "url": "https://www.shfe.com.cn/data/json/sse.json",
+        "itemsPath": "data",
+        "titlePaths": ["title", "TITLE"],
+        "urlPaths": ["url", "URL"],
+        "datePaths": ["time", "pubtime", "update_date"],
+        "urlTemplate": "https://www.shfe.com.cn/news/announcements/{url}",
+        "maxItems": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "supplychain-rss",
+  "version": "1.0.0",
+  "description": "轻量采购供应链 RSS 生成器——抓无 RSS 的行业网站，生成标准 RSS 给 SupplyChainHOT 用",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "https-proxy-agent": "^9.1.0",
+    "node-cron": "^3.0.3"
+  }
+}
